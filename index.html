@@ -5,60 +5,162 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Свадьба Максима и Ангелины</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400&family=Great+Vibes&display=swap');
+        
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        
         body { 
             font-family: 'Montserrat', sans-serif; 
-            background: linear-gradient(135deg, #eef2f3 0%, #c3cfe2 100%); 
-            color: #333; display: flex; justify-content: center; align-items: center; 
-            min-height: 100vh; padding: 20px;
+            /* Красивый зимний нежный фон */
+            background: linear-gradient(180deg, #eef2f5 0%, #dce4eb 100%);
+            background-attachment: fixed;
+            color: #2c3e50; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            padding: 20px;
         }
+
+        /* Сама открытка */
         .card { 
-            background: rgba(255, 255, 255, 0.95); 
-            max-width: 450px; width: 100%; 
-            border-radius: 20px; padding: 40px 30px; 
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
+            background: rgba(255, 255, 255, 0.9); 
+            max-width: 480px; 
+            width: 100%; 
+            border-radius: 10px; 
+            padding: 50px 30px; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08); 
             text-align: center; 
             border: 1px solid rgba(255,255,255,0.8);
+            position: relative;
+            backdrop-filter: blur(5px);
         }
-        h1 { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: #2c3e50; margin-bottom: 5px; font-weight: 400; }
-        .amp { font-style: italic; color: #8e9eab; font-size: 2rem; }
-        .date { font-size: 1.1rem; color: #7f8c8d; letter-spacing: 2px; margin-bottom: 25px; text-transform: uppercase; }
+
+        /* Декоративные уголки */
+        .card::before, .card::after {
+            content: "❄";
+            position: absolute;
+            color: #b8c5d1;
+            font-size: 1.5rem;
+        }
+        .card::before { top: 20px; left: 20px; }
+        .card::after { bottom: 20px; right: 20px; }
+
+        /* Шрифты */
+        h1 { 
+            font-family: 'Great Vibes', cursive; 
+            font-size: 3.5rem; 
+            color: #4a5a6a; 
+            margin-bottom: 10px; 
+            font-weight: 400;
+            line-height: 1.2;
+        }
+        
+        .amp { 
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic; 
+            color: #8e9eab; 
+            font-size: 2rem; 
+            display: block;
+            margin: -10px 0;
+        }
+
+        .date { 
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem; 
+            color: #7f8c8d; 
+            letter-spacing: 3px; 
+            margin-bottom: 30px; 
+            text-transform: uppercase; 
+        }
+
+        /* Блок с деталями */
         .details { 
-            background: #f8fafc; border-radius: 15px; padding: 20px; 
-            margin-bottom: 30px; text-align: left; border-left: 4px solid #a3b1c6; 
+            background: transparent; 
+            border-top: 1px solid #dce4eb;
+            border-bottom: 1px solid #dce4eb;
+            padding: 25px 0; 
+            margin-bottom: 30px; 
+            text-align: center; 
         }
-        .details p { margin-bottom: 12px; font-size: 0.95rem; line-height: 1.5; color: #555; }
-        .details strong { color: #2c3e50; display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+        
+        .details p { 
+            margin-bottom: 15px; 
+            font-size: 0.9rem; 
+            line-height: 1.6; 
+            color: #556270; 
+        }
+        
+        .details strong { 
+            color: #4a5a6a; 
+            display: block; 
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            margin-bottom: 5px; 
+            font-weight: 600;
+        }
+
+        .text { 
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem; 
+            color: #4a5a6a; 
+            margin-bottom: 25px; 
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* Кнопка */
         .btn {
-            display: inline-block; width: 100%; padding: 15px; 
-            background: #2c3e50; color: white; text-decoration: none; 
-            border-radius: 8px; font-size: 1rem; transition: background 0.3s; 
-            text-transform: uppercase; letter-spacing: 1px; font-weight: 600;
+            display: inline-block; 
+            width: 100%; 
+            padding: 16px; 
+            background: #9baab8; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 4px; 
+            font-size: 0.9rem; 
+            transition: all 0.3s ease; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            font-weight: 400;
+            box-shadow: 0 5px 15px rgba(155, 170, 184, 0.3);
         }
-        .btn:hover { background: #1a252f; }
-        .footer { margin-top: 25px; font-size: 0.85rem; color: #95a5a6; }
+        
+        .btn:hover { 
+            background: #8394a3; 
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(155, 170, 184, 0.4);
+        }
+
+        .footer { 
+            margin-top: 35px; 
+            font-family: 'Great Vibes', cursive; 
+            font-size: 1.5rem; 
+            color: #7f8c8d; 
+        }
     </style>
 </head>
 <body>
     <div class="card">
         <h1>Максим <span class="amp">&</span> Ангелина</h1>
-        <div class="date">06 февраля 2027</div>
+        <div class="date">06 . 02 . 2027</div>
         
         <div class="details">
-            <p><strong>Регистрация</strong>12:30, Дворец гражданских обрядов<br>г. Бобруйск, ул. Социалистическая, 94</p>
-            <p><strong>Банкет</strong>15:00, Усадьба Березовичи</p>
+            <p><strong>Церемония</strong>12:30<br>Дворец гражданских обрядов<br>ул. Социалистическая, 94 (Бобруйск)</p>
+            <p><strong>Банкет</strong>15:00<br>Усадьба Березовичи</p>
         </div>
 
-        <p style="margin-bottom: 20px; font-size: 1rem; color: #333; padding: 0 10px;">
-            Мы будем счастливы видеть вас на нашем празднике! Пожалуйста, подтвердите своё присутствие.
+        <p class="text">
+            Мы будем счастливы разделить с вами радость этого дня!
         </p>
 
         <!-- Кнопка ведет на вашу Google Форму -->
         <a href="https://docs.google.com/forms/d/e/1FAIpQLSf2ciEPdamWoMN8Mv91wAlKzWvuMX0pRLuDESzSfN3oyZT2Cw/viewform?usp=header" class="btn" target="_blank">Подтвердить присутствие</a>
 
         <div class="footer">
-            С любовью, Максим и Ангелина ❤️
+            С любовью, Максим и Ангелина
         </div>
     </div>
 </body>
